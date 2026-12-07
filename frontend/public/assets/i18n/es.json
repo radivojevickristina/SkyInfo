@@ -106,6 +106,9 @@
     "CONTINUE_AS_GUEST": "Continuar como invitado",
     "ERROR_WRONG_CREDENTIALS": "Nombre de usuario o contraseña incorrectos",
     "ERROR_GENERIC": "Se produjo un error al iniciar sesión",
+    "ERROR_USERNAME_TAKEN": "El nombre de usuario ya está en uso",
+    "ERROR_EMAIL_TAKEN": "El correo electrónico ya está registrado",
+    "ERROR_DOCUMENT_TAKEN": "Ya existe un documento de viaje registrado con este número",
     "ERROR_REQUIRED": "Todos los campos son obligatorios",
     "BELGRADE": "Belgrado"
   },

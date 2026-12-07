@@ -11,10 +11,16 @@ export class TravelDocumentController{
 
         const documentNumber=req.body.documentNumber.trim().toUpperCase()
 
-        TravelDocument.findOne({documentNumber:documentNumber}).then(existingDocument=>{
+        TravelDocument.findOne({documentNumber:documentNumber}).then(async existingDocument=>{
 
             if(existingDocument){
-                res.json(null)
+                const owner=await User.findOne({$or:[{"primaryTravelDocument.documentNumber":documentNumber},{"secondaryTravelDocuments.documentNumber":documentNumber}]})
+                if(owner){
+                    res.json(null)
+                    return
+                }
+                await TravelDocument.updateOne({_id:existingDocument._id},{$set:{firstName:req.body.firstName,lastName:req.body.lastName,documentType:req.body.documentType,nationality:req.body.nationality,dateOfBirth:req.body.dateOfBirth,sex:req.body.sex,expirationDate:req.body.expirationDate}})
+                res.json(existingDocument._id.toString())
                 return
             }
 
@@ -42,7 +48,6 @@ export class TravelDocumentController{
                 return
             }
 
-            // Admin vidi sve dokumente, korisnik samo svoje (primarni ili sekundarne)
             if(!auth.admin){
                 const user=await User.findById(auth.id)
                 const ownDocuments=user ? [user.primaryTravelDocument,...user.secondaryTravelDocuments] : []

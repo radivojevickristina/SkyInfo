@@ -106,6 +106,9 @@
     "CONTINUE_AS_GUEST": "Nastavite kao gost",
     "ERROR_WRONG_CREDENTIALS": "Pogrešno korisničko ime ili lozinka",
     "ERROR_GENERIC": "Došlo je do greške prilikom prijave",
+    "ERROR_USERNAME_TAKEN": "Korisničko ime je već zauzeto",
+    "ERROR_EMAIL_TAKEN": "Email adresa je već registrovana",
+    "ERROR_DOCUMENT_TAKEN": "Putni dokument sa ovim brojem je već registrovan",
     "ERROR_REQUIRED": "Sva polja su obavezna",
     "BELGRADE": "Beograd"
   },

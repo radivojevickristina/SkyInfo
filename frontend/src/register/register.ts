@@ -426,22 +426,23 @@ export class Register implements OnInit,OnDestroy {
     this.documentService.addTravelDocument(this.passport.firstName, this.passport.lastName, this.passport.documentType, this.passport.documentNumber, this.passport.nationality, this.passport.dateOfBirth, this.passport.sex, this.passport.expirationDate).subscribe(data=>{
       if(data){
         this.userService.register(this.firstName.trim(),this.lastName.trim(),this.email.trim(),this.username.trim(),this.password,this.passport).subscribe(data=>{
-          if(data){
+          const response=data as any
 
-            if(data){
-              this.releasePassportImage()
-              this.router.navigate(["login"])
-              return
-            }
-
-            this.messageKey="REGISTER.ERROR_GENERIC"
-          }else{
-            this.messageKey="REGISTER.ERROR_GENERIC"
+          if(!response || response.message){
+            this.messageKey=response?.messageKey || "REGISTER.ERROR_GENERIC"
+            return
           }
+
+          this.releasePassportImage()
+          this.router.navigate(["login"])
+        },()=>{
+          this.messageKey="REGISTER.ERROR_GENERIC"
         })
       }else{
-        this.messageKey="REGISTER.ERROR_GENERIC"
+        this.messageKey="REGISTER.ERROR_DOCUMENT_TAKEN"
       }
+    },()=>{
+      this.messageKey="REGISTER.ERROR_GENERIC"
     })
 
 

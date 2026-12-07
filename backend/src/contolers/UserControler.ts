@@ -42,28 +42,28 @@ export class UserControler{
     register=(req:express.Request,res:express.Response)=>{
 
         if(!req.body.primaryTravelDocument || !req.body.primaryTravelDocument.documentNumber){
-            res.json({message:"Primarni putni dokument je obavezan"})
+            res.json({message:"Primarni putni dokument je obavezan",messageKey:"REGISTER.ERROR_DOCUMENT_REQUIRED"})
             return
         }
 
         User.findOne({username:req.body.username}).then(existingUsername=>{
 
             if(existingUsername){
-                res.json({message:"Korisničko ime je već zauzeto"})
+                res.json({message:"Korisničko ime je već zauzeto",messageKey:"REGISTER.ERROR_USERNAME_TAKEN"})
                 return
             }
 
             User.findOne({email:req.body.email}).then(existingEmail=>{
 
                 if(existingEmail){
-                    res.json({message:"Email adresa je već registrovana"})
+                    res.json({message:"Email adresa je već registrovana",messageKey:"REGISTER.ERROR_EMAIL_TAKEN"})
                     return
                 }
 
                 User.findOne({"primaryTravelDocument.documentNumber":req.body.primaryTravelDocument.documentNumber}).then(existingDocument=>{
 
                     if(existingDocument){
-                        res.json({message:"Dokument sa ovim brojem je već registrovan"})
+                        res.json({message:"Dokument sa ovim brojem je već registrovan",messageKey:"REGISTER.ERROR_DOCUMENT_TAKEN"})
                         return
                     }
 
@@ -130,7 +130,7 @@ export class UserControler{
         User.findOne({email:req.body.email,username:{$ne:req.body.username}}).then(existingEmail=>{
 
             if(existingEmail){
-                res.json({message:"Email adresa je već registrovana"})
+                res.json({message:"Email adresa je već registrovana",messageKey:"REGISTER.ERROR_EMAIL_TAKEN"})
                 return
             }
 
@@ -185,7 +185,7 @@ export class UserControler{
         User.findOne({"primaryTravelDocument.documentNumber":req.body.document.documentNumber,_id:{$ne:req.body.username}}).then(existingDocument=>{
 
             if(existingDocument){
-                res.json({message:"Dokument sa ovim brojem je već registrovan"})
+                res.json({message:"Dokument sa ovim brojem je već registrovan",messageKey:"REGISTER.ERROR_DOCUMENT_TAKEN"})
                 return
             }
 

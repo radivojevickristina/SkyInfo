@@ -106,6 +106,9 @@
     "CONTINUE_AS_GUEST": "Continue as guest",
     "ERROR_WRONG_CREDENTIALS": "Incorrect username or password",
     "ERROR_GENERIC": "An error occurred while logging in",
+    "ERROR_USERNAME_TAKEN": "Username is already taken",
+    "ERROR_EMAIL_TAKEN": "Email address is already registered",
+    "ERROR_DOCUMENT_TAKEN": "A travel document with this number is already registered",
     "ERROR_REQUIRED": "All fields are required",
     "BELGRADE": "Belgrade"
   },
