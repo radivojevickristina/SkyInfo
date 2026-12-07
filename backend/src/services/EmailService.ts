@@ -1,5 +1,6 @@
 import dotenv from "dotenv"
 import nodemailer from "nodemailer"
+import axios from "axios"
 
 dotenv.config()
 
@@ -8,9 +9,32 @@ const transporter=nodemailer.createTransport({
     auth:{user:process.env.EMAIL_USER,pass:process.env.EMAIL_APP_PASSWORD}
 })
 
+interface MailOptions{
+    from:string
+    to:string
+    subject:string
+    html:string
+}
+
+const sendMail=(options:MailOptions)=>{
+
+    const brevoKey=process.env.BREVO_API_KEY
+
+    if(brevoKey){
+        return axios.post("https://api.brevo.com/v3/smtp/email",{
+            sender:{name:"SkyInfo",email:process.env.EMAIL_FROM || process.env.EMAIL_USER},
+            to:[{email:options.to}],
+            subject:options.subject,
+            htmlContent:options.html
+        },{headers:{"api-key":brevoKey,"content-type":"application/json"}})
+    }
+
+    return transporter.sendMail(options)
+}
+
 export const sendPasswordResetEmail=(email:string,resetLink:string)=>{
 
-    return transporter.sendMail({
+    return sendMail({
 
         from:`SkyInfo <${process.env.EMAIL_USER}>`,
         to:email,
@@ -67,7 +91,7 @@ export const sendAccountDeletedEmail = (
     registerLink: string
 ) => {
 
-    return transporter.sendMail({
+    return sendMail({
 
         from: `SkyInfo <${process.env.EMAIL_USER}>`,
         to: email,

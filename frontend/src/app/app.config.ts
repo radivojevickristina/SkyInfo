@@ -1,6 +1,7 @@
 import {ApplicationConfig,provideBrowserGlobalErrorListeners,provideZoneChangeDetection} from '@angular/core'
 import {provideRouter,withInMemoryScrolling} from '@angular/router'
-import {provideHttpClient} from '@angular/common/http'
+import {provideHttpClient,withInterceptors} from '@angular/common/http'
+import {authInterceptor} from './auth-interceptor'
 import {provideTranslateService} from '@ngx-translate/core'
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader'
 
@@ -18,7 +19,7 @@ export const appConfig:ApplicationConfig={
       })
     ),
 
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])),
 
     provideTranslateService({
       loader:provideTranslateHttpLoader({

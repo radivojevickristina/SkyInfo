@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import {HttpClient} from '@angular/common/http'
 import {inject,Injectable} from '@angular/core'
 
@@ -8,7 +9,7 @@ export class PasswordResetService {
 
   private http=inject(HttpClient)
 
-  private backendUrl="http://localhost:4000"
+  private backendUrl=environment.backendUrl
 
 
   requestPasswordReset(email:string){

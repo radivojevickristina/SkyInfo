@@ -6,15 +6,18 @@
   "scripts": {
     "start": "npm run serve",
     "serve": "node dist/server.js",
-    "build": "tsc"
+    "build": "tsc",
+    "create-admin": "node dist/scripts/createAdmin.js"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^25.0.9",
-    "@types/nodemailer": "^8.0.1"
+    "@types/nodemailer": "^8.0.1",
+    "typescript": "~5.9.0"
   },
   "dependencies": {
     "axios": "^1.18.1",
@@ -24,8 +27,12 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "i18n-iso-countries": "^7.14.0",
+    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.0.0",
     "mongoose": "^9.1.5",
     "nodemailer": "^9.0.6"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

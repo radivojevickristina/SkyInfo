@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: skyinfo
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && npm ci --include=dev && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: AERODATABOX_BASE_URL
+        value: https://aerodatabox.p.rapidapi.com
+      - key: AERODATABOX_API_HOST
+        value: aerodatabox.p.rapidapi.com
+      - key: AERODATABOX_API_KEY
+        sync: false
+      - key: TRAVEL_BUDDY_BASE_URL
+        value: https://visa-requirement.p.rapidapi.com
+      - key: TRAVEL_BUDDY_API_HOST
+        value: visa-requirement.p.rapidapi.com
+      - key: TRAVEL_BUDDY_API_KEY
+        sync: false
+      - key: CURRENCY_API_HOST
+        value: currency-conversion-and-exchange-rates.p.rapidapi.com
+      - key: CURRENCY_API_KEY
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false

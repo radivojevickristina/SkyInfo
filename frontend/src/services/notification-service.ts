@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {Notification} from "../models/Notification"
@@ -7,7 +8,7 @@ import {Notification} from "../models/Notification"
 })
 export class NotificationService {
   private http=inject(HttpClient)
-  private backendUrl="http://localhost:4000"
+  private backendUrl=environment.backendUrl
 
   addNotification(userId:string | null,type:string,severity:string,titleKey:string,messageKey:string,params:Record<string,any>,uniqueKey:string,read:boolean,readAt:Date | null,actionRoute:string){
     const data={

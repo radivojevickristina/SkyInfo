@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import {HttpClient,HttpParams} from '@angular/common/http'
 import {inject,Injectable} from '@angular/core'
 
@@ -7,7 +8,7 @@ import {inject,Injectable} from '@angular/core'
 export class AeroDataBoxService {
 
   http=inject(HttpClient)
-  backendUrl="http://localhost:4000"
+  backendUrl=environment.backendUrl
 
   searchAirports(query:string){
     return this.http.get<any[]>(`${this.backendUrl}/aerodatabox/airports/search`,{params:{q:query.trim()}})

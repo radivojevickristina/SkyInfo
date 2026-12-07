@@ -94,6 +94,7 @@ export class Login implements OnInit {
           return
         }
 
+        localStorage.setItem("token",(data as any).token)
         localStorage.setItem("loggedUser",JSON.stringify(data))
 
         this.getAllNotificationForUser(data)

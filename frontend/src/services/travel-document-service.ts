@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { TravelDocument } from '../models/TravelDocument';
@@ -7,7 +8,7 @@ import { TravelDocument } from '../models/TravelDocument';
 })
 export class TravelDocumentService {
   private http=inject(HttpClient)
-  private backendUrl="http://localhost:4000"
+  private backendUrl=environment.backendUrl
 
   addTravelDocument(firstName:string, lastName:string , documentType:string, documentNumber:string, nationality:string, dateOfBirth:Date, sex:string, expirationDate:Date){
     const data={

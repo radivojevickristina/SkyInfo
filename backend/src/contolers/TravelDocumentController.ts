@@ -1,5 +1,8 @@
 import express from 'express'
+import mongoose from 'mongoose'
 import TravelDocument from '../models/TravelDocument'
+import User from '../models/User'
+import {AuthPayload} from '../middleware/auth'
 
 export class TravelDocumentController{
 
@@ -25,8 +28,37 @@ export class TravelDocumentController{
 
     getDocumentById=(req:express.Request, res:express.Response) =>{
     
-        TravelDocument.findOne({_id:req.body.id}).then(data=>{
+        const auth=res.locals.auth as AuthPayload
+
+        if(!mongoose.isValidObjectId(req.body?.id)){
+            res.status(400).json({message:"Neispravan ID dokumenta"})
+            return
+        }
+
+        TravelDocument.findOne({_id:req.body.id}).then(async data=>{
+
+            if(!data){
+                res.json(null)
+                return
+            }
+
+            // Admin vidi sve dokumente, korisnik samo svoje (primarni ili sekundarne)
+            if(!auth.admin){
+                const user=await User.findById(auth.id)
+                const ownDocuments=user ? [user.primaryTravelDocument,...user.secondaryTravelDocuments] : []
+                const isOwner=ownDocuments.some((doc:any)=>doc && (String(doc._id)===String(data._id) || doc.documentNumber===data.documentNumber))
+
+                if(!isOwner){
+                    res.status(403).json({message:"Nemate dozvolu"})
+                    return
+                }
+            }
+
             res.json(data)
+
+        }).catch(error=>{
+            console.log("GRESKA PRI CITANJU DOKUMENTA:",error?.message)
+            res.status(500).json({message:"Greška prilikom čitanja dokumenta"})
         })
     
     }

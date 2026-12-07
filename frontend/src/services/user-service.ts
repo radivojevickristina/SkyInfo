@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import { inject, Injectable } from '@angular/core';
 import { User } from '../models/User';
 import { HttpClient } from '@angular/common/http';
@@ -9,7 +10,7 @@ import { Flights } from '../models/Flights';
 })
 export class UserService {
   private http=inject(HttpClient)
-  private backendUrl="http://localhost:4000"
+  private backendUrl=environment.backendUrl
 
   login(username:string, password:string){
     const data={

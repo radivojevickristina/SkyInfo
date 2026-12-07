@@ -3,6 +3,7 @@ import User from '../models/User'
 import * as bcrypt from "bcryptjs"
 import {sendAccountDeletedEmail} from "../services/EmailService"
 import TravelDocument from '../models/TravelDocument'
+import {createToken} from '../middleware/auth'
 
 
 export class UserControler{
@@ -30,7 +31,8 @@ export class UserControler{
                     return
                 }
 
-                res.json(user)
+                const token=createToken({id:user._id.toString(),username:String(user.username),admin:!!user.admin})
+                res.json({...user.toJSON(),token:token})
 
             })
 
@@ -132,7 +134,7 @@ export class UserControler{
                 return
             }
 
-            User.findOneAndUpdate({username:req.body.username},{$set:{firstName:req.body.firstName,lastName:req.body.lastName,email:req.body.email,password:req.body.password}},{new:true}).then(data=>{
+            User.findOneAndUpdate({username:req.body.username},{$set:{firstName:req.body.firstName,lastName:req.body.lastName,email:req.body.email}},{new:true}).then(data=>{
                 if(!data){
                     res.json({message:"Korisnik nije pronađen"})
                     return
@@ -247,8 +249,11 @@ export class UserControler{
 
                         if (user.email && user.firstName) {
 
-                            sendAccountDeletedEmail(user.email,user.firstName,"http://localhost:4200/register").then(() => {
+                            sendAccountDeletedEmail(user.email,user.firstName,`${process.env.FRONTEND_URL || "http://localhost:4200"}/register`).then(() => {
                                 res.json({message: "Korisnik i dokument su obrisani, email je poslat"})
+                            }).catch(error => {
+                                console.log("GRESKA PRI SLANJU EMAILA:", error?.message)
+                                res.json({message: "Korisnik i dokument su obrisani, ali email nije poslat"})
                             })
 
                         } else {

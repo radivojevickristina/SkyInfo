@@ -1,3 +1,4 @@
+import {environment} from '../environments/environment'
 import {HttpClient} from '@angular/common/http'
 import {inject,Injectable} from '@angular/core'
 import {TravelRequirements} from '../models/TravelRequirements'
@@ -8,7 +9,7 @@ import {TravelRequirements} from '../models/TravelRequirements'
 export class TravelBuddyService {
 
     private http=inject(HttpClient)
-    private backendUrl="http://localhost:4000"
+    private backendUrl=environment.backendUrl
 
     checkRequirements(passport:string,destination:string,expirationDate:Date | string,travelDate:string){
 

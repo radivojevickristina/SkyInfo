@@ -39,6 +39,7 @@ export class AdminLogin {
           return
         }
         if(data.admin) {
+          localStorage.setItem("token",(data as any).token)
           localStorage.setItem("loggedUser",JSON.stringify(data))
           this.router.navigate(['admin/main'])
         }

@@ -1,10 +1,7 @@
 node_modules/
-backend/node_modules/
-frontend/node_modules/
-
-dist/
-build/
-
 .env
-backend/.env
-frontend/.env
+backend/dist/
+frontend/dist/
+frontend/.angular/
+.DS_Store
+Thumbs.db
